@@ -149,7 +149,17 @@ pnpm dev
 # Open http://localhost:3000
 ```
 
-No environment variables required all APIs used are public.
+No environment variables are required.
+
+### Optional US engineering jobs
+
+Set `NEXT_PUBLIC_US_JOB_SAMPLE=true` in `.env.local` and restart the dev server
+to include a daily sample from The [Jobs API](https://thejobsapi.com/) alongside
+Remotive. The browser requests up to 20 titles containing “engineer” without an
+API key. Entries marked **US sample** can include on-site roles. Any salary
+shown for these entries comes from the posting's annual USD pay, independent
+of the map's city averages. If the sample is empty or unavailable, the ticker
+still shows Remotive jobs.
 
 ---
 
