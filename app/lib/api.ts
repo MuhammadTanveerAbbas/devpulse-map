@@ -4,7 +4,7 @@ const REMOTIVE_URL = 'https://remotive.com/api/remote-jobs?category=software-dev
 const HN_TOP_URL   = 'https://hacker-news.firebaseio.com/v0/topstories.json';
 const DEVTO_URL    = 'https://dev.to/api/articles?tag=javascript&per_page=7&top=1';
 
-interface RemotiveJob {
+export interface TickerJob {
   url: string;
   title: string;
   company_name: string;
@@ -28,14 +28,65 @@ async function safeFetch<T>(url: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export async function fetchRemotiveJobs(): Promise<RemotiveJob[]> {
+export async function fetchRemotiveJobs(): Promise<TickerJob[]> {
   try {
-    const data = await safeFetch<{ jobs?: RemotiveJob[] }>(REMOTIVE_URL, { next: { revalidate: 300 } });
+    const data = await safeFetch<{ jobs?: TickerJob[] }>(REMOTIVE_URL, { next: { revalidate: 300 } });
     return data.jobs?.slice(0, 20) ?? [];
   } catch (e) {
     console.error('[DevPulse] fetchRemotiveJobs failed:', e);
     return [];
   }
+}
+
+interface SampleJob {
+  title: string;
+  organization: string;
+  url: string;
+  locations: { label: string }[];
+  salary?: { currency: string; period: string; min: number | null; max: number | null } | null;
+}
+
+function sampleSalary(pay: SampleJob['salary']): string | undefined {
+  if (pay?.currency !== 'USD') return;
+  const unit = pay.period === 'YEAR' ? 'yr' : pay.period === 'WEEK' ? 'wk' : undefined;
+  if (!unit) return;
+  const { min, max } = pay;
+  const usd = (n: number) => '$' + n.toLocaleString('en-US');
+  if (min && min > 0 && max && max > min) return `${usd(min)}–${usd(max)}/${unit}`;
+  if (min && min > 0 && min === max) return `${usd(min)}/${unit}`;
+  if (min && min > 0 && !max) return `From ${usd(min)}/${unit}`;
+  if (max && max > 0 && !min) return `Up to ${usd(max)}/${unit}`;
+}
+
+async function fetchEngineeringSample(): Promise<TickerJob[]> {
+  const { jobs } = await safeFetch<{ jobs: SampleJob[] }>(
+    'https://api.thejobsapi.com/v1/demo/jobs?title=engineer&limit=20',
+    { credentials: 'omit', signal: AbortSignal.timeout(5000) },
+  );
+  return jobs
+    .filter(job => job.url?.startsWith('https://') && job.title && job.organization)
+    .map(job => ({
+      url: job.url,
+      title: job.title,
+      company_name: job.organization,
+      category: { name: 'US sample' },
+      candidate_required_location: job.locations.map(place => place.label).join(' · '),
+      salary: sampleSalary(job.salary),
+    }));
+}
+
+export async function fetchTickerJobs(): Promise<TickerJob[]> {
+  if (process.env.NEXT_PUBLIC_US_JOB_SAMPLE !== 'true') return fetchRemotiveJobs();
+
+  const [remote, sample] = await Promise.all([
+    fetchRemotiveJobs(),
+    fetchEngineeringSample().catch(() => []),
+  ]);
+  const jobs = new Map(remote.map(job => [job.url, job]));
+  for (const job of sample) {
+    if (!jobs.has(job.url)) jobs.set(job.url, job);
+  }
+  return [...jobs.values()];
 }
 
 export async function fetchHNTopStories() {
