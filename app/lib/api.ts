@@ -46,14 +46,16 @@ interface SampleJob {
   salary?: { currency: string; period: string; min: number | null; max: number | null } | null;
 }
 
-function annualSalary(pay: SampleJob['salary']): string | undefined {
-  if (pay?.currency !== 'USD' || pay.period !== 'YEAR') return;
+function sampleSalary(pay: SampleJob['salary']): string | undefined {
+  if (pay?.currency !== 'USD') return;
+  const unit = pay.period === 'YEAR' ? 'yr' : pay.period === 'WEEK' ? 'wk' : undefined;
+  if (!unit) return;
   const { min, max } = pay;
   const usd = (n: number) => '$' + n.toLocaleString('en-US');
-  if (min && min > 0 && max && max > min) return `${usd(min)}–${usd(max)}/yr`;
-  if (min && min > 0 && min === max) return `${usd(min)}/yr`;
-  if (min && min > 0 && !max) return `From ${usd(min)}/yr`;
-  if (max && max > 0 && !min) return `Up to ${usd(max)}/yr`;
+  if (min && min > 0 && max && max > min) return `${usd(min)}–${usd(max)}/${unit}`;
+  if (min && min > 0 && min === max) return `${usd(min)}/${unit}`;
+  if (min && min > 0 && !max) return `From ${usd(min)}/${unit}`;
+  if (max && max > 0 && !min) return `Up to ${usd(max)}/${unit}`;
 }
 
 async function fetchEngineeringSample(): Promise<TickerJob[]> {
@@ -69,7 +71,7 @@ async function fetchEngineeringSample(): Promise<TickerJob[]> {
       company_name: job.organization,
       category: { name: 'US sample' },
       candidate_required_location: job.locations.map(place => place.label).join(' · '),
-      salary: annualSalary(job.salary),
+      salary: sampleSalary(job.salary),
     }));
 }
 
