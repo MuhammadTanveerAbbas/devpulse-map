@@ -64,7 +64,7 @@ const questions = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen font-mono">
+    <div className="min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph }} />
 
       <header className="sticky top-0 z-50 border-b border-[var(--border-color)] bg-[rgba(5,5,8,0.95)]">

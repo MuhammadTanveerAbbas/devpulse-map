@@ -49,7 +49,7 @@ const ITEMS = 7;
 
 function EmptyState({ message }: { message: string }) {
   return (
-    <p className="text-xs text-[var(--ds-gray-500)] text-center py-4 font-mono">{message}</p>
+    <p className="text-xs text-[var(--ds-gray-500)] text-center py-4">{message}</p>
   );
 }
 
@@ -82,13 +82,13 @@ export default async function LiveFeed() {
               className="block group flex-1"
             >
               <div className="flex gap-2 items-start p-2 rounded-md transition-colors hover:bg-[var(--ds-gray-alpha-100)] border border-transparent hover:border-[var(--border-color)] h-full">
-                <span className="text-[10px] text-[var(--ds-gray-500)] font-mono w-4 shrink-0 mt-0.5">{i + 1}</span>
+                <span className="text-[10px] text-[var(--ds-gray-500)] w-4 shrink-0 mt-0.5">{i + 1}</span>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs text-[var(--ds-gray-1000)] leading-snug line-clamp-2 group-hover:text-[var(--accent-primary)] transition-colors">
                     {story.title}
                   </p>
                   <div className="flex items-center gap-2 mt-1 flex-wrap">
-                    <span className="text-[10px] text-[var(--accent-primary)] font-mono">▲ {story.score}</span>
+                    <span className="text-[10px] text-[var(--accent-primary)]">▲ {story.score}</span>
                     <span className="text-[10px] text-[var(--ds-gray-500)]">by {story.by}</span>
                     {story.descendants !== undefined && (
                       <span className="text-[10px] text-[var(--ds-gray-500)]">{story.descendants} comments</span>
@@ -129,10 +129,10 @@ export default async function LiveFeed() {
               >
                 <div className="p-2 rounded-md transition-colors hover:bg-[var(--ds-gray-alpha-100)] border border-transparent hover:border-[var(--border-color)] h-full">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-xs font-semibold text-[var(--ds-gray-1000)] group-hover:text-[#a78bfa] transition-colors truncate">
+                    <span className="text-xs font-semibold text-[var(--ds-gray-1000)] group-hover:text-[#60a5fa] transition-colors truncate">
                       {repo.full_name}
                     </span>
-                    <span className="text-[10px] font-mono text-[var(--ds-gray-500)] shrink-0 flex items-center gap-1">
+                    <span className="text-[10px] text-[var(--ds-gray-500)] shrink-0 flex items-center gap-1">
                       <span className="text-yellow-400">★</span> {formatStars(repo.stargazers_count)}
                     </span>
                   </div>
@@ -186,7 +186,7 @@ export default async function LiveFeed() {
                 </p>
                 <div className="flex items-center gap-2 mt-1.5 flex-wrap">
                   <span className="text-[10px] text-[var(--ds-gray-500)]">by {article.user?.name}</span>
-                  <span className="text-[10px] text-[var(--accent-primary)] font-mono">♥ {article.positive_reactions_count}</span>
+                  <span className="text-[10px] text-[var(--accent-primary)]">♥ {article.positive_reactions_count}</span>
                   <span className="text-[10px] text-[var(--ds-gray-500)]">{article.reading_time_minutes}m read</span>
                   {article.tag_list?.slice(0, 2).map((tag: string, idx: number) => (
                     <span key={`${article.id}-tag-${idx}-${tag}`} className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--ds-gray-alpha-100)] text-[var(--ds-gray-500)] border border-[var(--border-color)]">

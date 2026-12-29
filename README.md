@@ -44,7 +44,7 @@
 **Solution:** DevPulse takes public API feeds and a curated developer dataset, projects them onto a world map and stat cards, and returns one dashboard page that updates while you watch.
 
 > [!NOTE]
-> Status: active development. Last verified on 23 December 2026 at version 0.1.0.
+> Status: active development. Last verified on 29 December 2026 at version 0.1.0. Uses a flat black, blue, and white theme with Geist sans-serif (no glows, no monospace fonts).
 
 <a id="features"></a>
 
@@ -255,7 +255,7 @@ devpulse-map/
 | The first map version animated every dot in JavaScript | Canvas plus CSS is the difference between a smooth page and a hot laptop | Design the cheap path first |
 | Hub labels collided in Europe | Dense geographic clusters need collision handling, not more zoom | Decide a label priority order from the data |
 | Server and client rendered different clock text | Anything based on `Date.now()` must render after mount | Keep time-dependent UI in one small client component |
-| The phone layout had no room for the map | Replacing it with top-country cards was better than shrinking it | Design the small screen version at the same time as the big one |
+| The phone layout had no room for the map | Replacing it with 6 top-country cards in a balanced 2×3 grid was better than shrinking it | Design the small screen version at the same time as the big one |
 
 <a id="deployment"></a>
 

@@ -53,14 +53,14 @@ export default function LiveClock() {
 
   if (!now) {
     return (
-      <span className="text-[10px] text-[var(--ds-gray-500)] font-mono tabular-nums" aria-hidden="true">
+      <span className="text-[10px] text-[var(--ds-gray-500)] tabular-nums" aria-hidden="true">
         &nbsp;
       </span>
     );
   }
 
   return (
-    <span className="text-[10px] text-[var(--ds-gray-500)] font-mono tabular-nums">
+    <span className="text-[10px] text-[var(--ds-gray-500)] tabular-nums">
       <time dateTime={now.toISOString()}>{formatTime(now, getTimezone())}</time>
     </span>
   );

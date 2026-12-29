@@ -5,11 +5,11 @@ import { motion } from 'framer-motion';
 type RiskStatus = 'critical' | 'high' | 'medium' | 'low' | 'safe';
 
 const riskColor: Record<RiskStatus, string> = {
-  critical: '#ff2d55',
-  high:     '#ff9500',
+  critical: '#60a5fa',
+  high:     '#93c5fd',
   medium:   '#ffcc00',
   low:      '#34c759',
-  safe:     '#00ff88',
+  safe:     '#3b82f6',
 };
 
 const riskBg: Record<RiskStatus, string> = {
@@ -17,7 +17,7 @@ const riskBg: Record<RiskStatus, string> = {
   high:     'rgba(255,149,0,0.08)',
   medium:   'rgba(255,204,0,0.08)',
   low:      'rgba(52,199,89,0.08)',
-  safe:     'rgba(0,255,136,0.08)',
+  safe:     'rgba(59,130,246,0.08)',
 };
 
 const riskAdvice: Record<string, string> = {
@@ -41,8 +41,8 @@ interface AIRiskCardProps {
 export default function AIRiskCard({ role, risk, status, index = 0 }: AIRiskCardProps) {
   const [flipped, setFlipped] = useState(false);
   const s = status as RiskStatus;
-  const color = riskColor[s] ?? '#00ff88';
-  const bg = riskBg[s] ?? 'rgba(0,255,136,0.06)';
+  const color = riskColor[s] ?? '#3b82f6';
+  const bg = riskBg[s] ?? 'rgba(59,130,246,0.06)';
 
   const toggle = () => setFlipped(f => !f);
 
@@ -82,8 +82,8 @@ export default function AIRiskCard({ role, risk, status, index = 0 }: AIRiskCard
           }}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-mono truncate text-[var(--ds-gray-700)]">{role}</span>
-            <span className="text-[9px] font-mono font-bold tracking-widest px-1.5 py-0.5 rounded"
+            <span className="text-[11px] truncate text-[var(--ds-gray-700)]">{role}</span>
+            <span className="text-[9px] font-bold tracking-widest px-1.5 py-0.5 rounded"
               style={{ color, backgroundColor: `${color}15`, border: `1px solid ${color}30` }}>
               {status.toUpperCase()}
             </span>
@@ -99,8 +99,8 @@ export default function AIRiskCard({ role, risk, status, index = 0 }: AIRiskCard
               />
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-[10px] font-mono text-[var(--ds-gray-500)]">AI automation risk</span>
-              <span className="text-[11px] font-mono font-semibold tabular-nums" style={{ color }}>{risk}%</span>
+              <span className="text-[10px] text-[var(--ds-gray-500)]">AI automation risk</span>
+              <span className="text-[11px] font-semibold tabular-nums" style={{ color }}>{risk}%</span>
             </div>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function AIRiskCard({ role, risk, status, index = 0 }: AIRiskCard
             borderColor: `${color}25`,
           }}
         >
-          <div className="text-[10px] font-mono font-bold mb-1.5" style={{ color }}>ADVICE</div>
+          <div className="text-[10px] font-bold mb-1.5" style={{ color }}>ADVICE</div>
           <p className="text-[11px] text-[var(--ds-gray-600)] leading-relaxed line-clamp-3">
             {riskAdvice[role] ?? 'Stay adaptable and keep learning emerging technologies.'}
           </p>
@@ -125,7 +125,7 @@ export default function AIRiskCard({ role, risk, status, index = 0 }: AIRiskCard
 
       {/* Flip hint */}
       {!flipped && (
-        <div className="absolute bottom-1.5 right-2 text-[8px] font-mono text-[var(--ds-gray-500)] pointer-events-none z-10">
+        <div className="absolute bottom-1.5 right-2 text-[8px] text-[var(--ds-gray-500)] pointer-events-none z-10">
           tap to flip
         </div>
       )}

@@ -26,7 +26,7 @@ export default function ConnectivityIndicator() {
 
   return (
     <div className="w-full bg-red-500/10 border-b border-red-500/30 text-center py-1">
-      <span className="text-[10px] font-mono text-red-400 tracking-widest uppercase">
+      <span className="text-[10px] text-red-400 tracking-widest uppercase">
         You are offline. Some features may be unavailable.
       </span>
     </div>
