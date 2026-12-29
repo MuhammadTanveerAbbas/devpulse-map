@@ -1,16 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { fetchRemotiveJobs } from '@/app/lib/api';
-
-interface RemotiveJob {
-  url: string;
-  title: string;
-  company_name: string;
-  salary?: string;
-  category?: { name: string };
-  job_type?: string;
-  candidate_required_location?: string;
-}
+import { fetchRemotiveJobs, type RemotiveJob } from '@/app/lib/api';
 
 const jobTypeColor: Record<string, string> = {
   'full_time':  'var(--accent-primary)',
@@ -35,6 +25,7 @@ interface JobTickerState {
 
 export default function JobTicker() {
   const [state, setState] = useState<JobTickerState>({ jobs: [], loaded: false });
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -85,7 +76,10 @@ export default function JobTicker() {
         <div className="flex-1 overflow-hidden py-1.5">
           <div
             className="flex items-center gap-0 animate-ticker whitespace-nowrap hover:[animation-play-state:paused]"
-            style={{ animationDuration: `${Math.max(jobs.length * 6, 40)}s` }}
+            style={{
+              animationDuration: `${Math.max(jobs.length * 6, 40)}s`,
+              animationPlayState: paused ? 'paused' : undefined,
+            }}
           >
             {items.map((job, i) => {
               const typeKey = job.job_type ?? '';
@@ -133,6 +127,14 @@ export default function JobTicker() {
             })}
           </div>
         </div>
+        <button
+          type="button"
+          onClick={() => setPaused(p => !p)}
+          aria-label={paused ? 'Resume the moving job ticker' : 'Pause the moving job ticker'}
+          className="shrink-0 border-l border-[var(--border-color)] px-2.5 text-[10px] font-mono text-[var(--ds-gray-500)] hover:text-[var(--ds-gray-1000)] transition-colors cursor-pointer"
+        >
+          {paused ? '▶' : '❚❚'}
+        </button>
       </div>
     </div>
   );

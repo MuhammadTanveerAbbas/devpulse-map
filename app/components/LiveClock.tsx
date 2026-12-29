@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useState } from 'react';
 
 function detectTimezone(): string {
   try {
@@ -8,6 +8,13 @@ function detectTimezone(): string {
   } catch {
     return 'UTC';
   }
+}
+
+let cachedTz: string | null = null;
+
+function getTimezone(): string {
+  if (cachedTz === null) cachedTz = detectTimezone();
+  return cachedTz;
 }
 
 function formatTime(date: Date, tz: string): string {
@@ -29,43 +36,32 @@ function formatTime(date: Date, tz: string): string {
   }
 }
 
-let cachedTz: string | null = null;
-
-function subscribeTz(callback: () => void) {
-  callback();
-  return () => {};
-}
-
-function getSnapshotTz(): string {
-  if (cachedTz === null) {
-    cachedTz = detectTimezone();
-  }
-  return cachedTz;
-}
-
-function getServerSnapshotTz(): string {
-  return 'UTC';
-}
-
 export default function LiveClock() {
-  const [now, setNow] = useState(() => new Date());
-  const tz = useSyncExternalStore(subscribeTz, getSnapshotTz, getServerSnapshotTz);
+  // Rendered only after mount, so the server HTML and the first client
+  // render match (the server cannot know the visitor's time or timezone).
+  const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
-    const interval = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(interval);
+    const tick = () => setNow(new Date());
+    const timeout = setTimeout(tick, 0);
+    const interval = setInterval(tick, 1000);
+    return () => {
+      clearTimeout(timeout);
+      clearInterval(interval);
+    };
   }, []);
 
-  useEffect(() => {
-    const stored = localStorage.getItem('devpulse-tz');
-    if (stored !== tz) {
-      localStorage.setItem('devpulse-tz', tz);
-    }
-  }, [tz]);
+  if (!now) {
+    return (
+      <span className="text-[10px] text-[var(--ds-gray-500)] font-mono tabular-nums" aria-hidden="true">
+        &nbsp;
+      </span>
+    );
+  }
 
   return (
     <span className="text-[10px] text-[var(--ds-gray-500)] font-mono tabular-nums">
-      {formatTime(now, tz)}
+      <time dateTime={now.toISOString()}>{formatTime(now, getTimezone())}</time>
     </span>
   );
 }

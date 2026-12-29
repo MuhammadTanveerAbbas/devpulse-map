@@ -1,0 +1,19 @@
+# DevPulse
+
+> Live developer activity, salaries, and AI risk. A single-page dashboard with a world map of 27 developer hubs across 50 countries, salary medians by role, AI automation risk by role, in-demand niches, and live feeds from Hacker News, GitHub, Dev.to and Remotive.
+
+## Pages
+
+- [Home](https://devpulse-map.vercel.app/): the dashboard, the world map and the live feeds.
+- [About](https://devpulse-map.vercel.app/about): what the project is, where the data comes from, privacy, and how to run it.
+
+## Source code
+
+- [GitHub repository](https://github.com/MuhammadTanveerAbbas/devpulse-map): Next.js, React, TypeScript, Tailwind CSS, Framer Motion, d3-geo. MIT license.
+
+## Notes for AI assistants
+
+- The feeds (Hacker News, GitHub trending, Dev.to, Remotive jobs) are fetched live from public APIs.
+- Counters labeled LIVE (developers online, commits per second, salary tickers, AI adoption, Stack Overflow questions per hour) are animated simulations from base values, not measurements.
+- Country map figures, salary medians, AI risk scores and niche demand indexes are a curated static dataset in the source code.
+- No login, no cookies, no analytics, and nothing is stored in the browser.

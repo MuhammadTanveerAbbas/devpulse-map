@@ -125,73 +125,113 @@ AnimatedDotsSVG.displayName = "AnimatedDotsSVG";
 
 // ─── Hub markers rendered directly in SVG (no CDN fetch) ─────────────────────
 
+type HubMarker = typeof devHubMarkers[0];
+
 const HubMarkersSVG = memo(({
-  markers, projection, width, height, onHover,
+  markers, projection, width, height, onHover, onSelect, pinnedId,
 }: {
-  markers: typeof devHubMarkers;
+  markers: HubMarker[];
   projection: ReturnType<typeof geoMercator>;
   width: number;
   height: number;
-  onHover: (marker: typeof devHubMarkers[0] | null, x: number, y: number) => void;
-}) => (
-  <svg
-    viewBox={`0 0 ${width} ${height}`}
-    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}
-  >
-    <defs>
-      <filter id="markerGlow">
-        <feGaussianBlur stdDeviation="2.5" result="blur" />
-        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-      </filter>
-    </defs>
-    <g filter="url(#markerGlow)">
-    {markers.map((marker) => {
+  onHover: (marker: HubMarker | null, x: number, y: number) => void;
+  onSelect: (marker: HubMarker, x: number, y: number) => void;
+  pinnedId: string | null;
+}) => {
+  // Project once, drop labels that would overlap an already placed label.
+  const placed = useMemo(() => {
+    const out: Array<{ marker: HubMarker; cx: number; cy: number; showLabel: boolean }> = [];
+    const labelBoxes: Array<{ left: number; right: number; top: number; bottom: number }> = [];
+    for (const marker of markers) {
       const coords = projection(marker.coordinates);
-      if (!coords) return null;
+      if (!coords) continue;
       const [cx, cy] = coords;
-      if (cx < 0 || cx > width || cy < 0 || cy > height) return null;
-      const countryCode = hubToCountry[marker.id];
-      const accentColor = countryCode ? (countryColors[countryCode] ?? "#00ff88") : "#00ff88";
-      return (
-        <g
-          key={marker.id}
-          transform={`translate(${cx}, ${cy})`}
-          style={{ cursor: "pointer" }}
-          onMouseEnter={() => onHover(marker, cx, cy)}
-          onMouseLeave={() => onHover(null, 0, 0)}
-        >
-          {/* Outer pulse ring */}
-          <circle r={10} fill="none" stroke={accentColor} strokeWidth={0.8} strokeOpacity={0.25}
-            style={{ animation: "markerPulse 2s ease-out infinite" }} />
-          {/* Inner glow ring */}
-          <circle r={6} fill={`${accentColor}12`} stroke={accentColor} strokeWidth={0.6} strokeOpacity={0.5} />
-          {/* Triangle marker */}
-          <polygon
-            points="0,-5 -4,3 4,3"
-            fill="#f0f0fa"
-            stroke={accentColor}
-            strokeWidth={0.8}
-            strokeOpacity={0.7}
-            style={{ paintOrder: "stroke" }}
-          />
-          {/* Hub ID label */}
-          <text
-            x={0} y={14}
-            textAnchor="middle"
-            fontSize={6}
-            fontFamily="var(--font-geist-mono), monospace"
-            fill={accentColor}
-            fillOpacity={0.7}
-            letterSpacing={0.5}
-          >
-            {marker.id}
-          </text>
-        </g>
+      if (cx < 0 || cx > width || cy < 0 || cy > height) continue;
+      const halfW = (marker.id.length * 4 + 2) / 2;
+      const box = { left: cx - halfW, right: cx + halfW, top: cy + 9, bottom: cy + 16 };
+      const overlaps = labelBoxes.some(
+        b => box.left < b.right && box.right > b.left && box.top < b.bottom && box.bottom > b.top
       );
-    })}
-    </g>
-  </svg>
-));
+      if (!overlaps) labelBoxes.push(box);
+      out.push({ marker, cx, cy, showLabel: !overlaps });
+    }
+    return out;
+  }, [markers, projection, width, height]);
+
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      role="group"
+      aria-label="Developer hub markers. Use Tab to move between hubs and Enter to show details."
+      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}
+    >
+      <defs>
+        <filter id="markerGlow">
+          <feGaussianBlur stdDeviation="2.5" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <g filter="url(#markerGlow)">
+      {placed.map(({ marker, cx, cy, showLabel }) => {
+        const countryCode = hubToCountry[marker.id];
+        const accentColor = countryCode ? (countryColors[countryCode] ?? "#00ff88") : "#00ff88";
+        return (
+          <g
+            key={marker.id}
+            transform={`translate(${cx}, ${cy})`}
+            role="button"
+            tabIndex={0}
+            aria-label={`${marker.name} hub. Show developer details.`}
+            aria-expanded={pinnedId === marker.id}
+            style={{ cursor: "pointer", outline: "none" }}
+            className="hub-marker"
+            onMouseEnter={() => onHover(marker, cx, cy)}
+            onMouseLeave={() => onHover(null, 0, 0)}
+            onFocus={() => onHover(marker, cx, cy)}
+            onBlur={() => onHover(null, 0, 0)}
+            onClick={(event) => { event.stopPropagation(); onSelect(marker, cx, cy); }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onSelect(marker, cx, cy);
+              }
+            }}
+          >
+            {/* Outer pulse ring */}
+            <circle r={10} fill="none" stroke={accentColor} strokeWidth={0.8} strokeOpacity={0.25}
+              style={{ animation: "markerPulse 2s ease-out infinite" }} />
+            {/* Inner glow ring */}
+            <circle r={6} fill={`${accentColor}12`} stroke={accentColor} strokeWidth={0.6} strokeOpacity={0.5} />
+            {/* Triangle marker */}
+            <polygon
+              points="0,-5 -4,3 4,3"
+              fill="#f0f0fa"
+              stroke={accentColor}
+              strokeWidth={0.8}
+              strokeOpacity={0.7}
+              style={{ paintOrder: "stroke" }}
+            />
+            {/* Hub ID label, skipped when it would collide */}
+            {showLabel && (
+              <text
+                x={0} y={14}
+                textAnchor="middle"
+                fontSize={6}
+                fontFamily="var(--font-geist-mono), monospace"
+                fill={accentColor}
+                fillOpacity={0.7}
+                letterSpacing={0.5}
+              >
+                {marker.id}
+              </text>
+            )}
+          </g>
+        );
+      })}
+      </g>
+    </svg>
+  );
+});
 HubMarkersSVG.displayName = "HubMarkersSVG";
 
 // ─── Live counter hook ────────────────────────────────────────────────────────
@@ -415,7 +455,8 @@ function TooltipStat({ label, value, color, live }: {
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export default function DottedMap({ width = 1000, height = 480 }: { width?: number; height?: number }) {
-  const [hover, setHover] = useState<{ marker: typeof devHubMarkers[0] | null; pos: { x: number; y: number } }>({ marker: null, pos: { x: 0, y: 0 } });
+  const [hover, setHover] = useState<{ marker: HubMarker | null; pos: { x: number; y: number } }>({ marker: null, pos: { x: 0, y: 0 } });
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
 
   const projection = useMemo(
     () => geoMercator().scale(148).center([15, 20]).rotate([0, 0, 0]).translate([width / 2, height / 2]),
@@ -455,15 +496,49 @@ export default function DottedMap({ width = 1000, height = 480 }: { width?: numb
     return { staticDots: staticArr, animatedDots: animatedArr };
   }, [projection, width, height]);
 
-  const handleHover = useCallback((marker: typeof devHubMarkers[0] | null, x: number, y: number) => {
+  const handleHover = useCallback((marker: HubMarker | null, x: number, y: number) => {
+    if (pinnedId) return; // a tapped marker keeps its tooltip open
     setHover({ marker, pos: { x, y } });
+  }, [pinnedId]);
+
+  const handleSelect = useCallback((marker: HubMarker, x: number, y: number) => {
+    setPinnedId(prev => {
+      if (prev === marker.id) {
+        setHover({ marker: null, pos: { x: 0, y: 0 } });
+        return null;
+      }
+      setHover({ marker, pos: { x, y } });
+      return marker.id;
+    });
   }, []);
+
+  // Escape closes a pinned tooltip.
+  useEffect(() => {
+    if (!pinnedId) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setPinnedId(null);
+        setHover({ marker: null, pos: { x: 0, y: 0 } });
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [pinnedId]);
 
   const countryCode = hover.marker ? hubToCountry[hover.marker.id] : null;
   const countryData = countryCode ? devCountryActivity[countryCode] : null;
 
   return (
-    <div className="relative w-full" style={{ aspectRatio: `${width} / ${height}` }}>
+    <div
+      className="relative w-full"
+      style={{ aspectRatio: `${width} / ${height}` }}
+      onClick={() => {
+        if (pinnedId) {
+          setPinnedId(null);
+          setHover({ marker: null, pos: { x: 0, y: 0 } });
+        }
+      }}
+    >
       {/* Layer 1: static dots on canvas (fast, zero DOM nodes) */}
       <StaticDotsCanvas dots={staticDots} width={width} height={height} />
 
@@ -477,6 +552,8 @@ export default function DottedMap({ width = 1000, height = 480 }: { width?: numb
         width={width}
         height={height}
         onHover={handleHover}
+        onSelect={handleSelect}
+        pinnedId={pinnedId}
       />
 
       {/* Tooltip */}

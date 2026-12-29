@@ -44,6 +44,8 @@ export default function AIRiskCard({ role, risk, status, index = 0 }: AIRiskCard
   const color = riskColor[s] ?? '#00ff88';
   const bg = riskBg[s] ?? 'rgba(0,255,136,0.06)';
 
+  const toggle = () => setFlipped(f => !f);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -51,7 +53,17 @@ export default function AIRiskCard({ role, risk, status, index = 0 }: AIRiskCard
       transition={{ delay: index * 0.06, duration: 0.35 }}
       className="relative cursor-pointer select-none"
       style={{ perspective: 1000, height: 88 }}
-      onClick={() => setFlipped(f => !f)}
+      role="button"
+      tabIndex={0}
+      aria-pressed={flipped}
+      aria-label={`${role}: ${risk}% AI automation risk. ${flipped ? 'Hide' : 'Show'} upskilling advice`}
+      onClick={toggle}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          toggle();
+        }
+      }}
     >
       <motion.div
         className="absolute inset-0 w-full h-full"

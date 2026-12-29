@@ -15,8 +15,8 @@ html {
   --ds-gray-100: #1a1a28;
   --ds-gray-200: #252535;
   --ds-gray-300: #353548;
-  --ds-gray-400: #555570;
-  --ds-gray-500: #6b6b88;
+  --ds-gray-400: #767692;
+  --ds-gray-500: #7d7da0;
   --ds-gray-600: #9090aa;
   --ds-gray-700: #b8b8cc;
   --ds-gray-800: #d0d0e0;
@@ -143,10 +143,44 @@ body {
   text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
 }
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 4px; height: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--ds-gray-300); border-radius: 2px; }
+/* Scrollbars: hidden but scrolling still works (wheel, touch, keyboard) */
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.hub-marker:focus-visible {
+  outline: none;
+}
+
+.hub-marker:focus-visible polygon {
+  fill: var(--accent-primary);
+}
+
+/* Respect the user's reduced motion setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-ticker {
+    animation: none !important;
+  }
+}
 
 /* Ticker */
 @keyframes ticker {

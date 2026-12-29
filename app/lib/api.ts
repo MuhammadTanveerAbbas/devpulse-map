@@ -4,7 +4,7 @@ const REMOTIVE_URL = 'https://remotive.com/api/remote-jobs?category=software-dev
 const HN_TOP_URL   = 'https://hacker-news.firebaseio.com/v0/topstories.json';
 const DEVTO_URL    = 'https://dev.to/api/articles?tag=javascript&per_page=7&top=1';
 
-interface RemotiveJob {
+export interface RemotiveJob {
   url: string;
   title: string;
   company_name: string;
@@ -17,7 +17,8 @@ interface RemotiveJob {
 function getGitHubTrendingUrl(): string {
   const d = new Date(Date.now() - 90 * 86400000);
   const dateStr = d.toISOString().split('T')[0];
-  return `https://api.github.com/search/repositories?q=stars:>1000&sort=stars&order=desc&per_page=7&created:>${dateStr}`;
+  const q = encodeURIComponent(`stars:>1000 created:>${dateStr}`);
+  return `https://api.github.com/search/repositories?q=${q}&sort=stars&order=desc&per_page=7`;
 }
 
 async function safeFetch<T>(url: string, init?: RequestInit): Promise<T> {
@@ -30,7 +31,8 @@ async function safeFetch<T>(url: string, init?: RequestInit): Promise<T> {
 
 export async function fetchRemotiveJobs(): Promise<RemotiveJob[]> {
   try {
-    const data = await safeFetch<{ jobs?: RemotiveJob[] }>(REMOTIVE_URL, { next: { revalidate: 300 } });
+    // Called from the client ticker, so no Next.js cache options here.
+    const data = await safeFetch<{ jobs?: RemotiveJob[] }>(REMOTIVE_URL);
     return data.jobs?.slice(0, 20) ?? [];
   } catch (e) {
     console.error('[DevPulse] fetchRemotiveJobs failed:', e);
