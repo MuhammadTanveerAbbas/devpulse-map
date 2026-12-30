@@ -75,6 +75,16 @@ pnpm install
 
 No environment variables are needed. Every API used is public and keyless, so there is no `.env.example` and nothing to fill in.
 
+### Optional US engineering jobs
+
+Set `NEXT_PUBLIC_US_JOB_SAMPLE=true` in `.env.local` and restart the dev server
+to include a daily sample from The [Jobs API](https://thejobsapi.com/) alongside
+Remotive. The browser requests up to 20 titles containing “engineer” without an
+API key. Entries marked **US sample** can include on-site roles. Any salary
+shown for these entries comes from the posting's annual or weekly USD pay, independent
+of the map's city averages. If the sample is empty or unavailable, the ticker
+still shows Remotive jobs.
+
 Start the app:
 
 ```bash

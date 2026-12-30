@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { fetchRemotiveJobs, type RemotiveJob } from '@/app/lib/api';
+import { fetchTickerJobs, type TickerJob } from '@/app/lib/api';
 
 const jobTypeColor: Record<string, string> = {
   'full_time':  'var(--accent-primary)',
@@ -19,7 +19,7 @@ const jobTypeLabel: Record<string, string> = {
 const POLL_INTERVAL = 5 * 60 * 1000;
 
 interface JobTickerState {
-  jobs: RemotiveJob[];
+  jobs: TickerJob[];
   loaded: boolean;
 }
 
@@ -32,7 +32,7 @@ export default function JobTicker() {
 
     async function load() {
       try {
-        const data = await fetchRemotiveJobs();
+        const data = await fetchTickerJobs();
         if (active) {
           setState({ jobs: data, loaded: true });
         }
