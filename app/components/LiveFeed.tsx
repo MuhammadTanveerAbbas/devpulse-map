@@ -49,11 +49,9 @@ const ITEMS = 7;
 
 function EmptyState({ message }: { message: string }) {
   return (
-    <p className="text-xs text-[var(--ds-gray-500)] text-center py-4 font-mono">{message}</p>
+    <p className="text-xs text-[var(--ds-gray-500)] text-center py-4">{message}</p>
   );
 }
-
-export const revalidate = 120;
 
 export default async function LiveFeed() {
   const [hnStories, ghRepos, devArticles] = await Promise.all([
@@ -70,7 +68,7 @@ export default async function LiveFeed() {
         <div className="flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
             <span className="text-[var(--accent-primary)] text-sm">▲</span>
-            <span className="section-label text-[var(--ds-gray-700)]">Hacker News</span>
+            <h2 className="section-label text-[var(--ds-gray-700)] m-0">Hacker News</h2>
           </div>
           <span className="text-[10px] text-[var(--ds-gray-500)] border border-[var(--border-color)] px-2 py-0.5 rounded">Top Stories</span>
         </div>
@@ -84,13 +82,13 @@ export default async function LiveFeed() {
               className="block group flex-1"
             >
               <div className="flex gap-2 items-start p-2 rounded-md transition-colors hover:bg-[var(--ds-gray-alpha-100)] border border-transparent hover:border-[var(--border-color)] h-full">
-                <span className="text-[10px] text-[var(--ds-gray-500)] font-mono w-4 shrink-0 mt-0.5">{i + 1}</span>
+                <span className="text-[10px] text-[var(--ds-gray-500)] w-4 shrink-0 mt-0.5">{i + 1}</span>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs text-[var(--ds-gray-1000)] leading-snug line-clamp-2 group-hover:text-[var(--accent-primary)] transition-colors">
                     {story.title}
                   </p>
                   <div className="flex items-center gap-2 mt-1 flex-wrap">
-                    <span className="text-[10px] text-[var(--accent-primary)] font-mono">▲ {story.score}</span>
+                    <span className="text-[10px] text-[var(--accent-primary)]">▲ {story.score}</span>
                     <span className="text-[10px] text-[var(--ds-gray-500)]">by {story.by}</span>
                     {story.descendants !== undefined && (
                       <span className="text-[10px] text-[var(--ds-gray-500)]">{story.descendants} comments</span>
@@ -114,7 +112,7 @@ export default async function LiveFeed() {
             <svg className="w-3.5 h-3.5 text-[var(--accent-secondary)]" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
             </svg>
-            <span className="section-label text-[var(--ds-gray-700)]">GitHub Trending</span>
+            <h2 className="section-label text-[var(--ds-gray-700)] m-0">GitHub Trending</h2>
           </div>
           <span className="text-[10px] text-[var(--ds-gray-500)] border border-[var(--border-color)] px-2 py-0.5 rounded">Stars</span>
         </div>
@@ -131,10 +129,10 @@ export default async function LiveFeed() {
               >
                 <div className="p-2 rounded-md transition-colors hover:bg-[var(--ds-gray-alpha-100)] border border-transparent hover:border-[var(--border-color)] h-full">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-xs font-semibold text-[var(--ds-gray-1000)] group-hover:text-[#a78bfa] transition-colors truncate">
+                    <span className="text-xs font-semibold text-[var(--ds-gray-1000)] group-hover:text-[#60a5fa] transition-colors truncate">
                       {repo.full_name}
                     </span>
-                    <span className="text-[10px] font-mono text-[var(--ds-gray-500)] shrink-0 flex items-center gap-1">
+                    <span className="text-[10px] text-[var(--ds-gray-500)] shrink-0 flex items-center gap-1">
                       <span className="text-yellow-400">★</span> {formatStars(repo.stargazers_count)}
                     </span>
                   </div>
@@ -169,7 +167,7 @@ export default async function LiveFeed() {
         <div className="flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
             <span className="text-[var(--accent-cyan)] text-sm font-bold">DEV</span>
-            <span className="section-label text-[var(--ds-gray-700)]">Dev.to Articles</span>
+            <h2 className="section-label text-[var(--ds-gray-700)] m-0">Dev.to Articles</h2>
           </div>
           <span className="text-[10px] text-[var(--ds-gray-500)] border border-[var(--border-color)] px-2 py-0.5 rounded">Trending</span>
         </div>
@@ -188,7 +186,7 @@ export default async function LiveFeed() {
                 </p>
                 <div className="flex items-center gap-2 mt-1.5 flex-wrap">
                   <span className="text-[10px] text-[var(--ds-gray-500)]">by {article.user?.name}</span>
-                  <span className="text-[10px] text-[var(--accent-primary)] font-mono">♥ {article.positive_reactions_count}</span>
+                  <span className="text-[10px] text-[var(--accent-primary)]">♥ {article.positive_reactions_count}</span>
                   <span className="text-[10px] text-[var(--ds-gray-500)]">{article.reading_time_minutes}m read</span>
                   {article.tag_list?.slice(0, 2).map((tag: string, idx: number) => (
                     <span key={`${article.id}-tag-${idx}-${tag}`} className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--ds-gray-alpha-100)] text-[var(--ds-gray-500)] border border-[var(--border-color)]">

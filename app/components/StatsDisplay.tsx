@@ -176,7 +176,7 @@ function StatCard({
 
   const accentColor = {
     green: "var(--accent-primary)",
-    purple: "#a78bfa",
+    purple: "#60a5fa",
     cyan: "var(--accent-cyan)",
     none: "var(--ds-gray-500)",
   }[accent];
@@ -186,7 +186,7 @@ function StatCard({
       <div className="space-y-3">
         <div className="flex items-center gap-2">
           <span className="w-1 h-3 rounded-full shrink-0" style={{ backgroundColor: accentColor }} />
-          <h2 className="my-0 font-mono font-semibold text-[11px] tracking-widest uppercase pr-6"
+          <h2 className="my-0 font-semibold text-[11px] tracking-widest uppercase pr-6"
             style={{ color: "var(--ds-gray-700)" }}>
             {title}
           </h2>
@@ -200,7 +200,7 @@ function StatCard({
     <div className="p-3 sm:p-4 md:p-5 w-full overflow-y-auto flex flex-col gap-y-2">
       {href ? (
         <a href={href} tabIndex={showInfo ? 0 : -1}
-          className="my-0 font-mono font-semibold text-[11px] tracking-widest uppercase hover:underline underline-offset-2 inline-flex gap-x-0.5 items-center w-fit shrink-0"
+          className="my-0 font-semibold text-[11px] tracking-widest uppercase hover:underline underline-offset-2 inline-flex gap-x-0.5 items-center w-fit shrink-0"
           style={{ color: accentColor }}>
           {title}
           <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
@@ -208,7 +208,7 @@ function StatCard({
           </svg>
         </a>
       ) : (
-        <span className="my-0 font-mono font-semibold text-[11px] tracking-widest uppercase shrink-0"
+        <span className="my-0 font-semibold text-[11px] tracking-widest uppercase shrink-0"
           style={{ color: accentColor }}>{title}</span>
       )}
       <span className="text-xs text-[var(--ds-gray-600)] leading-relaxed">{infoContent}</span>
@@ -238,11 +238,11 @@ export function TotalRequests() {
 
   return (
     <div className="space-y-1 bg-[rgba(5,5,8,0.92)] rounded-xl p-2.5 sm:p-3 border border-[var(--border-color)]">
-      <div className="text-[10px] font-mono tracking-widest uppercase text-[var(--ds-gray-500)]">Devs Online Now</div>
-      <div className="text-2xl sm:text-3xl md:text-4xl tracking-tight font-mono tabular-nums text-glow-green">
+      <div className="text-[10px] tracking-widest uppercase text-[var(--ds-gray-500)]">Devs Online Now</div>
+      <div className="text-2xl sm:text-3xl md:text-4xl tracking-tight tabular-nums text-glow-green">
         {formatNumber(value)}
       </div>
-      <div className="text-[11px] text-[var(--accent-primary)]/70 font-mono tabular-nums">
+      <div className="text-[11px] text-[var(--accent-primary)]/70 tabular-nums">
         +{formatNumber(rate)}/s joining
       </div>
     </div>
@@ -252,8 +252,8 @@ export function TotalRequests() {
 // ─── TopCountries  salary overlay ───────────────────────────────────────────
 
 const roleColors = [
-  "#00ff88", "#00d4ff", "#a78bfa", "#f59e0b",
-  "#3b82f6", "#ff9500", "#ff2d55", "#16a34a",
+  "#3b82f6", "#60a5fa", "#60a5fa", "#60a5fa",
+  "#3b82f6", "#93c5fd", "#60a5fa", "#2563eb",
 ];
 
 export function TopCountries() {
@@ -261,7 +261,7 @@ export function TopCountries() {
 
   return (
     <div className="bg-[rgba(5,5,8,0.92)] rounded-xl p-2.5 sm:p-3 border border-[var(--border-color)] space-y-1.5 sm:space-y-2">
-      <div className="text-[10px] font-mono tracking-widest uppercase text-[var(--ds-gray-500)]">Salary by Role</div>
+      <div className="text-[10px] tracking-widest uppercase text-[var(--ds-gray-500)]">Salary by Role</div>
       <ul className="list-none pl-0 space-y-1">
         {salaryByRole.map((item, index) => {
           const color = roleColors[index] ?? "#666";
@@ -278,11 +278,11 @@ function SalaryRow({ item, color, incrementRate }: { item: typeof salaryByRole[0
   const { value } = useAnimatedNumber(item.median, incrementRate);
 
   return (
-    <li className="flex items-center gap-2 text-[11px] font-mono">
+    <li className="flex items-center gap-2 text-[11px]">
       <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: color }} />
       <span className="flex-1 truncate" style={{ color }}>{item.role}</span>
       <span className="tabular-nums text-[var(--ds-gray-1000)]">${formatNumber(value)}</span>
-      <span className="w-10 text-right" style={{ color: item.yoy > 0 ? "#00ff88" : "#ff2d55" }}>
+      <span className="w-10 text-right" style={{ color: item.yoy > 0 ? "#3b82f6" : "#60a5fa" }}>
         {item.yoy > 0 ? "▲" : "▼"}{Math.abs(item.yoy)}%
       </span>
     </li>
@@ -292,7 +292,7 @@ function SalaryRow({ item, color, incrementRate }: { item: typeof salaryByRole[0
 export function RegionCount() {
   const count = Object.keys(devCountryActivity).length;
   return (
-    <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--ds-gray-500)]">
+    <div className="flex items-center gap-2 text-[11px] text-[var(--ds-gray-500)]">
       <span className="text-[var(--accent-primary)]">▲</span>
       <span className="text-[var(--ds-gray-1000)] font-semibold">{count}</span>
       <span>countries active</span>
@@ -370,10 +370,10 @@ function GitHubStats() {
 function StatRow({ label, value, sub, color }: { label: string; value: string; sub?: string; color: string }) {
   return (
     <div className="flex items-center justify-between gap-3 py-1.5 border-b border-[var(--border-color)] last:border-0">
-      <span className="text-[11px] font-mono uppercase tracking-wide text-[var(--ds-gray-500)]">{label}</span>
+      <span className="text-[11px] uppercase tracking-wide text-[var(--ds-gray-500)]">{label}</span>
       <div className="flex items-center gap-2 text-right">
-        <span className="text-sm font-mono tabular-nums font-semibold" style={{ color }}>{value}</span>
-        {sub && <span className="text-[10px] font-mono text-[var(--ds-gray-500)]">{sub}</span>}
+        <span className="text-sm tabular-nums font-semibold" style={{ color }}>{value}</span>
+        {sub && <span className="text-[10px] text-[var(--ds-gray-500)]">{sub}</span>}
       </div>
     </div>
   );
@@ -391,8 +391,8 @@ function AIAdoptionStats() {
       {/* Adoption bar */}
       <div className="space-y-1.5">
         <div className="flex justify-between items-center">
-          <span className="text-[11px] font-mono uppercase tracking-wide text-[var(--ds-gray-500)]">Devs using AI</span>
-          <span className="text-sm font-mono font-semibold text-glow-cyan">{adoptionPct}%</span>
+          <span className="text-[11px] uppercase tracking-wide text-[var(--ds-gray-500)]">Devs using AI</span>
+          <span className="text-sm font-semibold text-glow-cyan">{adoptionPct}%</span>
         </div>
         <div className="h-2 rounded-full overflow-hidden bg-[var(--ds-gray-alpha-200)]">
           <motion.div
@@ -416,11 +416,11 @@ function AIAdoptionStats() {
 const nicheColors = [
   "var(--accent-primary)",
   "var(--accent-cyan)",
-  "#a78bfa",
-  "#f59e0b",
+  "#60a5fa",
+  "#60a5fa",
   "#3b82f6",
-  "#ff9500",
-  "#ff2d55",
+  "#93c5fd",
+  "#60a5fa",
 ];
 
 function HotNichesList() {
@@ -440,13 +440,13 @@ function HotNichesList() {
               className="space-y-1.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-mono truncate flex-1" style={{ color }}>{niche.name}</span>
+                <span className="text-xs truncate flex-1" style={{ color }}>{niche.name}</span>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded border border-[var(--border-color)] text-[var(--ds-gray-500)]"
+                  <span className="text-[10px] px-1.5 py-0.5 rounded border border-[var(--border-color)] text-[var(--ds-gray-500)]"
                     style={{ borderColor: `${color}40` }}>
                     {niche.growth}
                   </span>
-                  <span className="text-[10px] font-mono text-[var(--ds-gray-600)]">{niche.avgRate}</span>
+                  <span className="text-[10px] text-[var(--ds-gray-600)]">{niche.avgRate}</span>
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -456,7 +456,7 @@ function HotNichesList() {
                     initial={{ width: 0 }} animate={{ width: `${niche.demand}%` }}
                     transition={{ delay: 0.4 + i * 0.07, duration: 0.9, ease: "easeOut" }} />
                 </div>
-                <span className="text-[10px] font-mono text-[var(--ds-gray-500)] w-6 text-right">{niche.demand}</span>
+                <span className="text-[10px] text-[var(--ds-gray-500)] w-6 text-right">{niche.demand}</span>
               </div>
             </motion.div>
           );

@@ -12,14 +12,23 @@ function calcTimeAgo(unixTs: number, nowSec: number): string {
 }
 
 export default function TimeAgo({ timestamp }: { timestamp: number }) {
-  const [label, setLabel] = useState(() => calcTimeAgo(timestamp, Math.floor(Date.now() / 1000)));
+  // The label depends on the current time, so it is rendered after mount.
+  // This prevents the server and client HTML from disagreeing.
+  const [label, setLabel] = useState<string | null>(null);
 
   useEffect(() => {
     const update = () => setLabel(calcTimeAgo(timestamp, Math.floor(Date.now() / 1000)));
-    update();
+    const timeout = setTimeout(update, 0);
     const interval = setInterval(update, 60_000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(timeout);
+      clearInterval(interval);
+    };
   }, [timestamp]);
 
-  return <span>{label}</span>;
+  return (
+    <time dateTime={new Date(timestamp * 1000).toISOString()}>
+      {label ?? ''}
+    </time>
+  );
 }
