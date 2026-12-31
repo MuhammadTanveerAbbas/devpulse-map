@@ -305,6 +305,6 @@ Released under the MIT license. See [LICENSE](LICENSE).
 <a href="https://github.com/MuhammadTanveerAbbas/devpulse-map/releases"><img src="https://api.iconify.design/lucide/rocket.svg?color=%23ef4444" width="14" height="14" alt=""> Releases</a> ·
 <a href="https://muhammadtanveerabbas.vercel.app"><img src="https://api.iconify.design/lucide/globe.svg?color=%2310b981" width="14" height="14" alt=""> Website</a> ·
 <a href="https://tanveer-resume.netlify.app"><img src="https://api.iconify.design/lucide/file-text.svg?color=%23f97316" width="14" height="14" alt=""> Resume</a> ·
-<a href="https://linkedin.com/in/muhammadtanveerabbas"><img src="https://api.iconify.design/simple-icons/linkedin.svg?color=%230A66C2" width="14" height="14" alt=""> LinkedIn</a>
+<a href="https://linkedin.com/in/muhammadtanveerabbas"><img src="https://api.iconify.design/simple-icons/linkedin.svg?color=%230A66C2" width="14" height="14" alt=""> LinkedIn</a> ·
 <a href="https://github.com/MuhammadTanveerAbbas"><img src="https://api.iconify.design/simple-icons/github.svg?color=%23181717" width="14" height="14" alt=""> GitHub</a> ·
 <a href="https://x.com/m_tanveerabbas"><img src="https://api.iconify.design/simple-icons/x.svg?color=%23000000" width="14" height="14" alt=""> X</a> ·
